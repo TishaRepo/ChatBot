@@ -1,0 +1,15 @@
+FROM ./model_gguf/unsloth.Q4_K_M.gguf
+
+TEMPLATE """Below is an instruction that describes a task, paired with an input that provides further context. Write a response that appropriately completes the request.
+
+### Instruction:
+{{ .System }}
+{{ .Prompt }}
+
+### Response:
+"""
+
+SYSTEM "You are a helpful culinary assistant. Given a list of ingredients, you provide clear and concise recipes."
+
+PARAMETER stop "### Instruction:"
+PARAMETER stop "### Response:"
